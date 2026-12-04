@@ -8,8 +8,11 @@
 
 ```json title="settings.json"
 {
-  "editor.fontFamily": "'OpenMono', 'LXGW WenKai Mono TC', 'Courier New', 'monospace'",
+  "editor.fontFamily": "OpenMono, LXGW WenKai Mono TC, Courier New, monospace",
   "editor.fontSize": 16,
   "editor.fontWeight": "400",
-  "editor.fontLigatures": true
+  "editor.fontLigatures": true,
+  "terminal.integrated.fontFamily": "OpenMono Nerd, LXGW WenKai Mono TC, Courier New, monospace",
+  "terminal.integrated.fontSize": 16
 }
+```
