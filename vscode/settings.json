@@ -58,8 +58,6 @@
   "markdown-preview-enhanced.previewTheme": "github-dark.css",
   "markdown.preview.fontSize": 16,
   "markdown.preview.lineHeight": 2,
-  "notebook.lineNumbers": "on",
-  "notebook.variablesView": true,
   "python.terminal.activateEnvironment": false,
   "remote.autoForwardPortsSource": "hybrid",
   "telemetry.telemetryLevel": "off",
