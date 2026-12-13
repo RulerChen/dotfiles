@@ -72,9 +72,6 @@
   "window.openFilesInNewWindow": "on",
   "workbench.colorTheme": "Monokai",
   "workbench.editor.enablePreview": false,
-  "workbench.editorAssociations": {
-    "*.ipynb": "jupyter-notebook"
-  },
   "workbench.iconTheme": "file-icons",
   "workbench.tree.indent": 16,
   "workbench.tree.renderIndentGuides": "always"
