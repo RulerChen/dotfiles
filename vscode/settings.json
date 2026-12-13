@@ -1,0 +1,84 @@
+{
+  "[go]": {
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "explicit"
+    },
+    "editor.defaultFormatter": "golang.go"
+  },
+  "[python]": {
+    "editor.codeActionsOnSave": {
+      "source.organizeImports": "explicit"
+    },
+    "editor.defaultFormatter": "charliermarsh.ruff"
+  },
+  "chat.disableAIFeatures": true,
+  "diffEditor.ignoreTrimWhitespace": false,
+  "editor.defaultFormatter": "oxc.oxc-vscode",
+  "editor.experimentalGpuAcceleration": "on",
+  "editor.fontFamily": "'OpenMono', 'LXGW WenKai Mono TC', 'Courier New', 'monospace'",
+  "editor.fontLigatures": true,
+  "editor.fontSize": 16,
+  "editor.fontWeight": "400",
+  "editor.formatOnPaste": false,
+  "editor.formatOnSave": true,
+  "editor.formatOnSaveMode": "file",
+  "editor.formatOnType": false,
+  "editor.inlayHints.enabled": "off",
+  "editor.inlineSuggest.enabled": true,
+  "editor.letterSpacing": 1,
+  "editor.lineHeight": 1.6,
+  "editor.linkedEditing": true,
+  "editor.minimap.enabled": true,
+  "editor.minimap.showSlider": "always",
+  "editor.textMateWebAssembly": true,
+  "editor.unicodeHighlight.allowedCharacters": {
+    "，": true
+  },
+  "editor.unicodeHighlight.allowedLocales": {
+    "zh-hant": true
+  },
+  "editor.unicodeHighlight.nonBasicASCII": false,
+  "explorer.compactFolders": false,
+  "explorer.confirmDelete": false,
+  "explorer.confirmDragAndDrop": false,
+  "explorer.confirmPasteNative": false,
+  "files.autoSave": "afterDelay",
+  "files.eol": "\n",
+  "files.exclude": {
+    "**/.git": false
+  },
+  "git.confirmSync": false,
+  "git.enableSmartCommit": true,
+  "git.openRepositoryInParentFolders": "never",
+  "go.formatTool": "goimports",
+  "go.toolsManagement.autoUpdate": true,
+  "markdown-preview-enhanced.alwaysShowBacklinksInPreview": true,
+  "markdown-preview-enhanced.codeBlockTheme": "one-dark.css",
+  "markdown-preview-enhanced.enableHTML5Embed": true,
+  "markdown-preview-enhanced.enablePreviewZenMode": false,
+  "markdown-preview-enhanced.previewTheme": "github-dark.css",
+  "markdown.preview.fontSize": 16,
+  "markdown.preview.lineHeight": 2,
+  "notebook.lineNumbers": "on",
+  "notebook.variablesView": true,
+  "python.terminal.activateEnvironment": false,
+  "remote.autoForwardPortsSource": "hybrid",
+  "telemetry.telemetryLevel": "off",
+  "terminal.integrated.copyOnSelection": true,
+  "terminal.integrated.defaultProfile.linux": "zsh",
+  "terminal.integrated.enableMultiLinePasteWarning": "never",
+  "terminal.integrated.fontFamily": "OpenMono Nerd, LXGW WenKai Mono TC, Courier New, monospace",
+  "terminal.integrated.fontSize": 16,
+  "terminal.integrated.gpuAcceleration": "off",
+  "terminal.integrated.mouseWheelScrollSensitivity": 3,
+  "window.controlsStyle": "custom",
+  "window.openFilesInNewWindow": "on",
+  "workbench.colorTheme": "Monokai",
+  "workbench.editor.enablePreview": false,
+  "workbench.editorAssociations": {
+    "*.ipynb": "jupyter-notebook"
+  },
+  "workbench.iconTheme": "file-icons",
+  "workbench.tree.indent": 16,
+  "workbench.tree.renderIndentGuides": "always"
+}
