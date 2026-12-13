@@ -50,7 +50,6 @@
   "git.confirmSync": false,
   "git.enableSmartCommit": true,
   "git.openRepositoryInParentFolders": "never",
-  "go.formatTool": "goimports",
   "go.toolsManagement.autoUpdate": true,
   "markdown-preview-enhanced.alwaysShowBacklinksInPreview": true,
   "markdown-preview-enhanced.codeBlockTheme": "one-dark.css",
