@@ -1,4 +1,10 @@
 {
+  "[c]": {
+    "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd"
+  },
+  "[cpp]": {
+    "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd"
+  },
   "[go]": {
     "editor.codeActionsOnSave": {
       "source.organizeImports": "explicit"
@@ -11,7 +17,7 @@
     },
     "editor.defaultFormatter": "charliermarsh.ruff"
   },
-  "chat.disableAIFeatures": true,
+  "C_Cpp.intelliSenseEngine": "disabled",
   "diffEditor.ignoreTrimWhitespace": false,
   "editor.defaultFormatter": "oxc.oxc-vscode",
   "editor.experimentalGpuAcceleration": "on",
