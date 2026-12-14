@@ -19,7 +19,7 @@
   },
   "C_Cpp.intelliSenseEngine": "disabled",
   "diffEditor.ignoreTrimWhitespace": false,
-  "editor.defaultFormatter": "oxc.oxc-vscode",
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
   "editor.experimentalGpuAcceleration": "on",
   "editor.fontFamily": "'OpenMono', 'LXGW WenKai Mono TC', 'Courier New', 'monospace'",
   "editor.fontLigatures": true,
