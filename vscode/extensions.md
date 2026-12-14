@@ -60,7 +60,6 @@ code `
 | `oderwat.indent-rainbow`                          | indent-rainbow                       |
 | `oxc.oxc-vscode`                                  | Oxc                                  |
 | `shd101wyy.markdown-preview-enhanced`             | Markdown Preview Enhanced            |
-| `twxs.cmake`                                      | CMake                                |
 
 Open a WSL window first, then run this in its integrated terminal. The `code` command inside WSL only works from a VSCode terminal.
 
@@ -80,10 +79,9 @@ code \
   --install-extension ms-vscode.cpptools \
   --install-extension oderwat.indent-rainbow \
   --install-extension oxc.oxc-vscode \
-  --install-extension shd101wyy.markdown-preview-enhanced \
-  --install-extension twxs.cmake
+  --install-extension shd101wyy.markdown-preview-enhanced
 ```
 
 Tools these extensions need in WSL: `sudo apt install clangd` for the clangd extension, and the Go toolchain in `/usr/local/go` for the Go extension. The Go extension installs `gopls` by itself the first time a `.go` file is opened.
 
-Left out on purpose: `ms-vscode.cpptools-extension-pack`, because it would also pull in `ms-vscode.cpptools-themes` (unused, the theme is Monokai) and `ms-vscode.cpp-devtools` (only does something with GitHub Copilot agent mode); and `xaver.clang-format`, because C/C++ formatting now goes through clangd.
+Left out on purpose: `ms-vscode.cpptools-extension-pack`, because it would also pull in `ms-vscode.cpptools-themes` (unused, the theme is Monokai) and `ms-vscode.cpp-devtools` (only does something with GitHub Copilot agent mode); `twxs.cmake`, because CMake Tools contributes the same `cmake` language and grammar; and `xaver.clang-format`, because C/C++ formatting now goes through clangd.
