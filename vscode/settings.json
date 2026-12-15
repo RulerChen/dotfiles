@@ -17,6 +17,7 @@
     },
     "editor.defaultFormatter": "charliermarsh.ruff"
   },
+  "chat.disableAIFeatures": true,
   "C_Cpp.intelliSenseEngine": "disabled",
   "diffEditor.ignoreTrimWhitespace": false,
   "editor.defaultFormatter": "esbenp.prettier-vscode",
