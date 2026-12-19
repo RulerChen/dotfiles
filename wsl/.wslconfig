@@ -3,9 +3,3 @@ memory=24GB
 processors=8
 swap=8GB
 networkingMode=mirrored
-
-[interop]
-appendWindowsPath = false
-
-[boot]
-systemd=true
