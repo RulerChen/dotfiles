@@ -23,7 +23,7 @@ Install selected modules only:
 
 ## Install (Windows)
 
-Run in Windows Terminal. Clone to a Windows drive, not inside WSL:
+Run in Windows Terminal:
 
 ```powershell
 winget install --id Microsoft.PowerShell --exact
@@ -44,7 +44,8 @@ Install selected modules only (`packages`, `modules`, `profile`):
 .\install.ps1 profile
 ```
 
-- `$PROFILE` becomes a one-line file that loads `powershell/Microsoft.PowerShell_profile.ps1` from this repo. The old one is renamed to `*.bak.<timestamp>`.
+- The profile and `starship.toml` are copied to the `$PROFILE` directory. Existing files are renamed to `*.bak.<timestamp>`.
+- The repo can be deleted afterwards. To update the configs, pull and run `.\install.ps1 profile` again.
 - Running it again is safe. To update the tools, run `winget upgrade`.
 
 ## Font

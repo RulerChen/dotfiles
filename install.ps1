@@ -39,28 +39,28 @@ function Install-Modules {
     Install-PSResource PSFzf -TrustRepository
 }
 
-# Symlinks need admin rights or Developer Mode on Windows, so $PROFILE is a one-line file that loads the repo version.
-function Install-Profile {
-    if ($PSScriptRoot.StartsWith('\\')) {
-        throw 'Clone this repo to a Windows drive first. Loading the profile from WSL would start WSL with every shell.'
-    }
-
-    $loader = ". '$PSScriptRoot\powershell\Microsoft.PowerShell_profile.ps1'"
-    $target = $PROFILE.CurrentUserCurrentHost
-
-    if (Test-Path $target) {
-        if ((Get-Content $target -Raw).Trim() -eq $loader) {
-            Write-Host "already set: $target"
+function Copy-Config($Source, $Target) {
+    if (Test-Path $Target) {
+        if ((Get-FileHash $Source).Hash -eq (Get-FileHash $Target).Hash) {
+            Write-Host "already up to date: $Target"
             return
         }
 
-        $backup = "$target.bak.$(Get-Date -Format yyyyMMddHHmmss)"
-        Move-Item $target $backup
+        $backup = "$Target.bak.$(Get-Date -Format yyyyMMddHHmmss)"
+        Move-Item $Target $backup
         Write-Host "backed up: $backup"
     }
 
-    New-Item $target -ItemType File -Value $loader -Force | Out-Null
-    Write-Host "created: $target"
+    New-Item (Split-Path $Target) -ItemType Directory -Force | Out-Null
+    Copy-Item $Source $Target
+    Write-Host "copied: $Target"
+}
+
+function Install-Profile {
+    $target = $PROFILE.CurrentUserCurrentHost
+
+    Copy-Config "$PSScriptRoot\powershell\Microsoft.PowerShell_profile.ps1" $target
+    Copy-Config "$PSScriptRoot\zsh\starship.toml" "$(Split-Path $target)\starship.toml"
 }
 
 foreach ($name in $Module) {

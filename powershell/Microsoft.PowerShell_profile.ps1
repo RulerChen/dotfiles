@@ -48,6 +48,6 @@ function Invoke-Starship-PreCommand {
 }
 
 # prompt, zoxide wraps the prompt so it must load after starship
-$env:STARSHIP_CONFIG = "$PSScriptRoot\..\zsh\starship.toml"
+$env:STARSHIP_CONFIG = "$PSScriptRoot\starship.toml"
 Invoke-Expression (&starship init powershell)
 Invoke-Expression (& { zoxide init powershell | Out-String })
