@@ -3,7 +3,7 @@ set -euo pipefail
 
 DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 DEFAULT_MODULES=(packages git fzf fnm uv go starship zsh)
-OPTIONAL_MODULES=(docker)
+OPTIONAL_MODULES=(docker clean)
 
 # ---------- helpers ----------
 
@@ -148,6 +148,42 @@ EOF
   sudo apt-get update
   sudo apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
   sudo usermod -aG docker "$(id -un)"
+}
+
+install_clean() {
+  local leftovers answer
+
+  if [[ "$(readlink -f ~/.zshrc)" != "$DOTFILES/zsh/.zshrc" ]]; then
+    echo ".zshrc is not linked to this repo yet. Run ./install.sh zsh first." >&2
+    return 1
+  fi
+
+  shopt -s nullglob
+  leftovers=(
+    ~/.oh-my-zsh*
+    ~/.p10k.zsh*
+    ~/.cache/p10k-*
+    ~/.zcompdump*
+    ~/.zshrc.pre-oh-my-zsh*
+    ~/.zshrc.bak.*
+    ~/.gitconfig.bak.*
+    ~/.config/starship.toml.bak.*
+  )
+  shopt -u nullglob
+
+  if (( ${#leftovers[@]} == 0 )); then
+    echo "nothing to clean"
+    return
+  fi
+
+  printf '%s\n' "${leftovers[@]}"
+  read -r -p "Delete these permanently? [y/N] " answer || true
+  if [[ "$answer" != y ]]; then
+    echo "skipped"
+    return
+  fi
+
+  rm -rf -- "${leftovers[@]}"
 }
 
 # ---------- main ----------

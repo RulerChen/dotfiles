@@ -17,6 +17,12 @@ Install selected modules only:
 ./install.sh docker
 ```
 
+Remove leftovers of old setups (oh-my-zsh, powerlevel10k, config backups). It lists them and asks first:
+
+```
+./install.sh clean
+```
+
 - Each module is one `install_<module>` function in `install.sh`. Run `./install.sh --help` to list them.
 - Configs are symlinked to this repo. Existing files are renamed to `*.bak.<timestamp>`.
 - Running it again is safe. It also updates Go, fzf and the zsh plugins.
@@ -42,6 +48,12 @@ Install selected modules only (`packages`, `modules`, `profile`):
 
 ```powershell
 .\install.ps1 profile
+```
+
+Remove leftovers of old setups (oh-my-posh, Terminal-Icons, config backups). It lists them and asks first:
+
+```powershell
+.\install.ps1 clean
 ```
 
 - The profile and `starship.toml` are copied to the `$PROFILE` directory. Existing files are renamed to `*.bak.<timestamp>`.
