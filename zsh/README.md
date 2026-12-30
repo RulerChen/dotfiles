@@ -1,24 +1,26 @@
 # Zsh Ubuntu
 
+`../install.sh` runs everything below except Docker. Use `../install.sh docker` for Docker.
+
 ## Package
 
 ```
-sudo apt update && sudo apt install -y zsh git curl unzip fd-find eza
+sudo apt update && sudo apt install -y zsh git gh curl unzip fd-find bat eza zoxide
 ```
 
 ## Zsh
 
 ```
-sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
-
 chsh -s "$(command -v zsh)"
 ```
 
 ```
-git clone --depth=1 https://github.com/romkatv/powerlevel10k.git "$HOME/.oh-my-zsh/custom/themes/powerlevel10k"
-git clone --depth=1 https://github.com/zsh-users/zsh-autosuggestions "$HOME/.oh-my-zsh/custom/plugins/zsh-autosuggestions"
-git clone --depth=1 https://github.com/zsh-users/zsh-syntax-highlighting "$HOME/.oh-my-zsh/custom/plugins/zsh-syntax-highlighting"
-git clone --depth=1 https://github.com/Aloxaf/fzf-tab "$HOME/.oh-my-zsh/custom/plugins/fzf-tab"
+git clone --depth=1 https://github.com/Aloxaf/fzf-tab ~/.zsh/plugins/fzf-tab
+git clone --depth=1 https://github.com/zsh-users/zsh-autosuggestions ~/.zsh/plugins/zsh-autosuggestions
+git clone --depth=1 https://github.com/zsh-users/zsh-syntax-highlighting ~/.zsh/plugins/zsh-syntax-highlighting
+
+# update
+for p in ~/.zsh/plugins/*; do git -C "$p" pull; done
 ```
 
 ## fzf
@@ -39,7 +41,7 @@ curl -fsSL https://fnm.vercel.app/install | bash -s -- --skip-shell
 ## uv
 
 ```
-curl -LsSf https://astral.sh/uv/install.sh | sh
+curl -LsSf https://astral.sh/uv/install.sh | UV_NO_MODIFY_PATH=1 sh
 ```
 
 ## Go
@@ -48,14 +50,18 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 GO_VER=$(curl -fsSL 'https://go.dev/VERSION?m=text' | head -1) && curl -fLO "https://go.dev/dl/${GO_VER}.linux-amd64.tar.gz" && sudo rm -rf /usr/local/go && sudo tar -C /usr/local -xzf "${GO_VER}.linux-amd64.tar.gz" && rm "${GO_VER}.linux-amd64.tar.gz"
 ```
 
-## P10k
-
-paste `.zshrc`
+## Starship
 
 ```
-exec zsh
+mkdir -p ~/.local/bin ~/.config
+curl -fsSL https://starship.rs/install.sh | sh -s -- -y -b ~/.local/bin
+```
 
-p10k configure
+Run in this directory, after everything above is installed, to symlink the configs:
+
+```
+../install.sh starship zsh
+exec zsh
 ```
 
 ## Docker

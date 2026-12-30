@@ -1,0 +1,95 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+format = '$directory$git_branch$git_commit$git_state$git_status$character'
+right_format = '$status$cmd_duration$jobs$nodejs$golang$rust$c$cpp$python$time'
+
+[directory]
+truncation_length = 0
+truncate_to_repo = false
+style = '31'
+repo_root_style = 'bold 39'
+before_repo_root_style = '31'
+read_only = ' ∅'
+read_only_style = '160'
+
+[git_branch]
+format = '[$branch(:$remote_branch)]($style) '
+style = '76'
+
+[git_commit]
+format = '[@$hash$tag]($style) '
+style = '76'
+commit_hash_length = 8
+
+[git_state]
+format = '[$state( $progress_current/$progress_total)]($style) '
+style = '196'
+
+[git_status]
+format = '([$ahead_behind](76))([$stashed](76))([$conflicted](196))([$staged$modified$renamed$deleted](178))([$untracked](76))'
+ahead = '⇡$count '
+behind = '⇣$count '
+diverged = '⇣$behind_count⇡$ahead_count '
+stashed = '*$count '
+conflicted = '~$count '
+staged = '+$count '
+modified = '!$count '
+renamed = '»$count '
+deleted = '✘$count '
+untracked = '?$count '
+
+[character]
+success_symbol = '[❯](76)'
+error_symbol = '[❯](196)'
+
+[status]
+disabled = false
+format = '[✘ $status]($style) '
+style = '160'
+
+[cmd_duration]
+min_time = 3000
+format = '[$duration]($style) '
+style = '101'
+
+[jobs]
+format = '[$symbol$number]($style) '
+symbol = '≡'
+style = '70'
+
+[nodejs]
+format = '[node $version]($style) '
+version_format = '${raw}'
+style = '70'
+
+[golang]
+format = '[go $version]($style) '
+version_format = '${raw}'
+style = '37'
+
+[rust]
+format = '[rust $version]($style) '
+version_format = '${raw}'
+style = '208'
+
+[c]
+format = '[c $version(-$name)]($style) '
+version_format = '${raw}'
+style = '149'
+
+[cpp]
+disabled = false
+format = '[c++ $version(-$name)]($style) '
+version_format = '${raw}'
+style = '149'
+
+[python]
+format = '[py $version( \($virtualenv\))]($style) '
+version_format = '${raw}'
+style = '178'
+
+[time]
+disabled = false
+format = '[$time]($style)'
+time_format = '%T'
+style = '66'

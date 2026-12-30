@@ -1,5 +1,52 @@
 # Dotfiles
 
+## Install
+
+For Ubuntu:
+
+```
+sudo apt update && sudo apt install -y git
+git clone https://github.com/RulerChen/dotfiles.git ~/src/dotfiles
+~/src/dotfiles/install.sh
+```
+
+Install selected modules only:
+
+```
+./install.sh zsh starship
+./install.sh docker
+```
+
+- Each module is one `install_<module>` function in `install.sh`. Run `./install.sh --help` to list them.
+- Configs are symlinked to this repo. Existing files are renamed to `*.bak.<timestamp>`.
+- Running it again is safe. It also updates Go, fzf and the zsh plugins.
+
+## Install (Windows)
+
+Run in Windows Terminal. Clone to a Windows drive, not inside WSL:
+
+```powershell
+winget install --id Microsoft.PowerShell --exact
+winget install --id Git.Git --exact
+```
+
+Open a new PowerShell 7 (`pwsh`) tab:
+
+```powershell
+git clone https://github.com/RulerChen/dotfiles.git $HOME\src\dotfiles
+cd $HOME\src\dotfiles
+pwsh -ExecutionPolicy Bypass -File .\install.ps1
+```
+
+Install selected modules only (`packages`, `modules`, `profile`):
+
+```powershell
+.\install.ps1 profile
+```
+
+- `$PROFILE` becomes a one-line file that loads `powershell/Microsoft.PowerShell_profile.ps1` from this repo. The old one is renamed to `*.bak.<timestamp>`.
+- Running it again is safe. To update the tools, run `winget upgrade`.
+
 ## Font
 
 - [Code - OpenMono](https://openmono.com/)
