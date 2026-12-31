@@ -1,7 +1,13 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
-format = '$directory$git_branch$git_commit$git_state$git_status$character'
+format = '$username$directory$git_branch$git_commit$git_state$git_status$character'
 right_format = '$status$cmd_duration$jobs$nodejs$golang$rust$c$cpp$python$time'
+
+[username]
+show_always = true
+format = '[$user]($style) '
+style_user = '66'
+style_root = 'bold 196'
 
 [directory]
 truncation_length = 0
